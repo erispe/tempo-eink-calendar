@@ -159,6 +159,17 @@
                     </a>
                 </li>
                 <li>
+                    <a class="row-link" href="{{ url_for('settings.appearance_page') }}">
+                        <div class="row-text">
+                            <div class="row-title">Appearance</div>
+                            <div class="row-subtitle">Web interface theme, e-ink preview</div>
+                        </div>
+                        <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 6l6 6-6 6"/>
+                        </svg>
+                    </a>
+                </li>
+                <li>
                     <a class="row-link" href="{{ url_for('plugin.plugin_page', plugin_id=plugin_instance.plugin_id) }}?instance={{ plugin_instance.name }}">
                         <div class="row-text">
                             <div class="row-title">Calendar settings</div>

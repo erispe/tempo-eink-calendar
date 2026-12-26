@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Appearance</title>
+
+  <script src="{{ url_for('static', filename='scripts/theme.js') }}"></script>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='styles/main.css') }}"/>
+
+  <script src="{{ url_for('static', filename='scripts/response_modal.js') }}"></script>
+  <script>
+    // Saves the options kept on the device (the theme is applied and remembered by the browser straight away)
+    async function handleAction() {
+      const form = document.querySelector('.settings-form');
+      try {
+        const response = await fetch("{{ url_for('settings.save_appearance') }}", { method: 'POST', body: new FormData(form) });
+        const result = await response.json();
+        if (response.ok) {
+          showResponseModal('success', `Success! ${result.message}`);
+          history.back();
+        } else {
+          showResponseModal('failure', `Error!  ${result.error}`);
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showResponseModal('failure', 'An error occurred while processing your request.');
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner settings-page">
+     <div class="header-span">
+      <div class="header-left">
+        <h1 class="title">Appearance</h1>
+      </div>
+     </div>
+    </div>
+  </header>
+
+  <main class="container main-grid settings-page">
+    <section class="card settings-card">
+      <div class="card-head">
+        <h2 class="section-title">Web interface</h2>
+      </div>
+      <form class="card-body form settings-form" autocomplete="off" onsubmit="return false">
+        <div class="form-row">
+          <label for="themeChoice" class="form-label">Theme</label>
+          <select id="themeChoice" class="form-input" onchange="setTheme(this.value)">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">Match this device</option>
+          </select>
+          <span class="muted">
+            Changes the look of this web interface only, not the e-ink display. It is applied right away and is
+            remembered by this browser (each device or browser you use keeps its own), so no Save is needed.
+          </span>
+        </div>
+
+        <div class="form-row">
+          <label for="previewMode" class="form-label">E-ink preview</label>
+          <select id="previewMode" name="previewMode" class="form-input">
+            {% for value, label in preview_modes %}
+            <option value="{{ value }}" {% if preview_mode == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <span class="muted">
+            How the Live Preview is drawn. The panel dithers images to its six colours, so small details look rougher
+            there than on screen. The dithered modes approximate that: smooth is gentler, high contrast is closer to
+            a harsh panel. Applies from the next refresh and changes the preview only, never the display.
+          </span>
+        </div>
+      </form>
+
+      <div class="card-foot">
+        <a href="javascript:history.back()" class="btn btn-outline" aria-label="Go back">
+            <span>Cancel</span>
+        </a>
+        <div class="foot-spacer"></div>
+        <button type="button" class="btn btn-primary" onclick="handleAction()">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13h14v-2H5v2Zm0 6h14v-2H5v2ZM5 7h14V5H5v2Z"/></svg>
+          <span>Save changes</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>document.getElementById('themeChoice').value = getThemeChoice();</script>
+
+  {% include 'response_modal.html' %}
+</body>
+</html>

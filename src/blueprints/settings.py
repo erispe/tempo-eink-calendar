@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify, current_app, render_template, Response
+from utils.eink_sim import MODES as PREVIEW_MODES, LABELS as PREVIEW_LABELS, default_mode
 from utils.time_utils import calculate_seconds
 from utils.clock_utils import (parse_clock_form, get_clock_settings, POSITIONS,
                                MIN_INTERVAL_MINUTES, MIN_INTERVAL_MINUTES_PARTIAL, MAX_INTERVAL_MINUTES,
@@ -39,6 +40,26 @@ def settings_page():
                            clock_min_interval=MIN_INTERVAL_MINUTES_PARTIAL if partial_supported else MIN_INTERVAL_MINUTES,
                            clock_max_interval=MAX_INTERVAL_MINUTES, clock_min_font=MIN_FONT_SIZE,
                            clock_max_font=MAX_FONT_SIZE, clock_max_margin=MAX_MARGIN)
+
+@settings_bp.route('/appearance')
+def appearance_page():
+    """Options for the web interface (as opposed to the display itself)."""
+    device_config = current_app.config['DEVICE_CONFIG']
+    preview_mode = device_config.get_config("preview_mode") or default_mode(current_app.config['DISPLAY_MANAGER'].display)
+    return render_template('appearance.html', preview_modes=[(m, PREVIEW_LABELS[m]) for m in PREVIEW_MODES],
+                           preview_mode=preview_mode)
+
+@settings_bp.route('/save_appearance', methods=['POST'])
+def save_appearance():
+    device_config = current_app.config['DEVICE_CONFIG']
+    preview_mode = request.form.get("previewMode")
+    if preview_mode not in PREVIEW_MODES:
+        return jsonify({"error": "Preview mode is not valid"}), 400
+    try:
+        device_config.update_config({"preview_mode": preview_mode})
+    except RuntimeError as e:
+        return jsonify({"error": str(e)}), 500
+    return jsonify({"success": True, "message": "Saved appearance."})
 
 @settings_bp.route('/save_settings', methods=['POST'])
 def save_settings():

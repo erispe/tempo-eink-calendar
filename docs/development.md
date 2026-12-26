@@ -39,6 +39,8 @@ python src/tempo.py --dev
 
 **That's it!** Open http://localhost:8080 and start developing.
 
-In `--dev` mode the preview is passed through a simulation of the Spectra 6 panel (six colours, Floyd-Steinberg
-dithering, see `src/utils/eink_sim.py`), so small icons and thin text look as they will on the display. Adjust
-`PALETTE` there if your panel's colours differ.
+The web preview can simulate the Spectra 6 panel (six colours, Floyd-Steinberg dithering, see
+`src/utils/eink_sim.py`), so small icons and thin text look closer to how they will on the display. Pick the mode
+on the Appearance page ("E-ink preview"): off (the exact image), dithered (smooth), or dithered (high contrast, closer to a
+harsh panel). In `--dev` mode it defaults to smooth, on hardware to off. The panel does its own dithering, so this
+is only an approximation; adjust the palettes in `eink_sim.py` if your panel's colours differ.

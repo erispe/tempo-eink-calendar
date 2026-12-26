@@ -307,30 +307,7 @@
         </button>
       </div>
     </section>
-
-    <!-- Appearance: applies immediately and is remembered by this browser (no Save needed) -->
-    <section class="card settings-card">
-      <div class="card-head">
-        <h2 class="section-title">Appearance</h2>
-      </div>
-      <div class="card-body form settings-form">
-        <div class="form-row">
-          <label for="themeChoice" class="form-label">Theme</label>
-          <select id="themeChoice" class="form-input" onchange="setTheme(this.value)">
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-            <option value="system">Match this device</option>
-          </select>
-          <span class="muted">
-            Changes the look of this web interface only, not the e-ink display. The choice is applied right away and
-            is remembered by this browser (each device or browser you use keeps its own).
-          </span>
-        </div>
-      </div>
-    </section>
   </main>
-
-  <script>document.getElementById('themeChoice').value = getThemeChoice();</script>
 
   {% include 'response_modal.html' %}
 </body>
