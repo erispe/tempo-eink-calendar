@@ -12,9 +12,13 @@
   <g id="Layer_1" data-name="Layer 1">
     <path d="M3.5 8 L8.5 8 C9.54 7.992 10.401 7.188 10.479 6.151 C10.558 5.113 9.827 4.189 8.8 4.025 C8.384 2.763 7.188 1.926 5.86 1.966 C4.532 2.006 3.389 2.915 3.05 4.2 C2.001 4.324 1.251 5.276 1.375 6.325 C1.499 7.374 2.451 8.124 3.5 8 Z" fill="url(#linear-gradient-1)" stroke="#000000" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
     <g>
-      <line x1="3.4" y1="7.706" x2="2.25" y2="10.756" fill="none" stroke="#1a5cff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="5.963" y1="7.697" x2="4.813" y2="10.747" fill="none" stroke="#1a5cff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="8.344" y1="7.667" x2="7.194" y2="10.716" fill="none" stroke="#1a5cff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6.075 7.373 L6.075 7.373 C6.338 7.47 6.476 7.758 6.388 8.024 L5.798 9.809 C5.712 10.07 5.427 10.207 5.17 10.111 L5.17 10.111 C4.907 10.014 4.769 9.726 4.857 9.46 L5.447 7.675 C5.533 7.414 5.818 7.277 6.075 7.373 Z" fill="none" stroke="#1a5cff" stroke-width="1.3" stroke-miterlimit="10"/>
+    </g>
+    <g>
+      <path d="M3.174 7.373 L3.174 7.373 C3.437 7.47 3.575 7.758 3.487 8.024 L2.897 9.809 C2.811 10.07 2.526 10.207 2.269 10.111 L2.269 10.111 C2.007 10.014 1.868 9.726 1.956 9.46 L2.546 7.675 C2.632 7.414 2.917 7.277 3.174 7.373 Z" fill="none" stroke="#1a5cff" stroke-width="1.3" stroke-miterlimit="10"/>
+    </g>
+    <g>
+      <path d="M8.976 7.373 L8.976 7.373 C9.238 7.47 9.377 7.758 9.289 8.024 L8.699 9.809 C8.613 10.07 8.328 10.207 8.071 10.111 L8.071 10.111 C7.808 10.014 7.67 9.726 7.758 9.46 L8.348 7.675 C8.434 7.414 8.719 7.277 8.976 7.373 Z" fill="none" stroke="#1a5cff" stroke-width="1.3" stroke-miterlimit="10"/>
     </g>
   </g>
 </svg>
