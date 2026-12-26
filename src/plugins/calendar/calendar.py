@@ -1,3 +1,6 @@
+import hashlib
+import http.client
+import re
 import os
 from utils.app_utils import resolve_path, get_font
 from plugins.base_plugin.base_plugin import BasePlugin
@@ -20,6 +23,21 @@ logger = logging.getLogger(__name__)
 # The toolbar title keeps the calendar's own text (the year in the year list view) unless a different format is set
 DEFAULT_TITLE_FORMAT = "YYYY"
 DEFAULT_DAY_FORMAT = "MMMM D, YYYY"
+
+def mask_url(url):
+    """Calendar URLs grant read access to the calendar, so only the host and a short
+    fingerprint (to tell calendars apart) are safe to log."""
+    host = re.sub(r"^(?:[a-z]+://)?(?:[^/@]*@)?([^/?#]*).*$", r"\1", url.strip(), flags=re.I | re.S)
+    fingerprint = hashlib.sha256(url.encode()).hexdigest()[:6]
+    return f"{host}/***#{fingerprint}"
+
+
+def describe_error(error):
+    """Error text without the calendar URL. Bad-URL errors quote it."""
+    if isinstance(error, (ValueError, http.client.InvalidURL)):
+        return type(error).__name__
+    return str(error)
+
 
 class Calendar(BasePlugin):
     def generate_settings_template(self):
@@ -210,16 +228,17 @@ class Calendar(BasePlugin):
         try:
             with (urllib.request.urlopen(calendar_url) as response,
                   tempfile.NamedTemporaryFile(delete=True, delete_on_close=False,  suffix=".ics") as tmp_file):
-                logger.info(f"Downloading .ics file at {calendar_url}")
+                logger.info(f"Downloading .ics file at {mask_url(calendar_url)}")
                 shutil.copyfileobj(response, tmp_file)
                 tmp_file.flush()
                 temp_path = tmp_file.name
                 logger.info(f"Saved .ics file to {temp_path}")
                 l = list(load_ics_in_date_range(temp_path, return_type="event", start=start_range, end=end_range))
-                logger.info(f"Found {len(l)} events in .ics file from {calendar_url}")
+                logger.info(f"Found {len(l)} events in .ics file from {mask_url(calendar_url)}")
                 return l
         except Exception as e:
-            raise RuntimeError(f"Failed to fetch iCalendar url: {str(e)}")
+            # "from None" keeps the original exception, which can quote the URL, out of the traceback
+            raise RuntimeError(f"Failed to fetch iCalendar url {mask_url(calendar_url)}: {describe_error(e)}") from None
 
     def get_contrast_color(self, color):
         """
